@@ -1,0 +1,93 @@
+```html
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Żyroskop</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #121212;
+            color: #ffffff;
+        }
+        #out {
+            display: flex;
+            gap: 15px;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .kat {
+            background: #1e1e1e;
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            text-align: center;
+            min-width: 75px;
+        }
+        .kat span {
+            display: block;
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="out">
+        <div class="kat"><span>Alpha</span><strong id="alpha">0°</strong></div>
+        <div class="kat"><span>Beta</span><strong id="beta">0°</strong></div>
+        <div class="kat"><span>Gamma</span><strong id="gamma">0°</strong></div>
+    </div>
+
+    <button id="startBtn">Uruchom czujnik</button>
+
+    <script>
+        const btn = document.getElementById("startBtn");
+        const elAlpha = document.getElementById("alpha");
+        const elBeta = document.getElementById("beta");
+        const elGamma = document.getElementById("gamma");
+
+        function nasluchujOrientacji() {
+            window.addEventListener("deviceorientation", e => {
+                elAlpha.innerText = (e.alpha !== null ? Math.round(e.alpha) : 0) + "°";
+                elBeta.innerText = (e.beta !== null ? Math.round(e.beta) : 0) + "°";
+                elGamma.innerText = (e.gamma !== null ? Math.round(e.gamma) : 0) + "°";
+            });
+            btn.style.display = "none";
+        }
+
+        btn.addEventListener("click", () => {
+            if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+                DeviceOrientationEvent.requestPermission()
+                    .then(stan => {
+                        if (stan === "granted") {
+                            nasluchujOrientacji();
+                        }
+                    })
+                    .catch(console.error);
+            } else {
+                nasluchujOrientacji();
+            }
+        });
+    </script>
+</body>
+</html>
+
+```
