@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akcelerometr</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #121212;
+            color: #ffffff;
+        }
+        #out {
+            display: flex;
+            gap: 15px;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .os {
+            background: #1e1e1e;
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+        .os span {
+            display: block;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="out">
+        <div class="os"><span>Oś X</span><strong id="x">0.0</strong></div>
+        <div class="os"><span>Oś Y</span><strong id="y">0.0</strong></div>
+        <div class="os"><span>Oś Z</span><strong id="z">0.0</strong></div>
+    </div>
+
+    <button id="startBtn">Uruchom czujnik</button>
+
+    <script>
+        const btn = document.getElementById("startBtn");
+        const elX = document.getElementById("x");
+        const elY = document.getElementById("y");
+        const elZ = document.getElementById("z");
+
+        function nasluchujRuchu() {
+            window.addEventListener("devicemotion", e => {
+                const acc = e.accelerationIncludingGravity;
+                if (!acc) return;
+
+                elX.innerText = acc.x ? acc.x.toFixed(1) : "0.0";
+                elY.innerText = acc.y ? acc.y.toFixed(1) : "0.0";
+                elZ.innerText = acc.z ? acc.z.toFixed(1) : "0.0";
+            });
+            btn.style.display = "none";
+        }
+
+        btn.addEventListener("click", () => {
+            if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+                DeviceMotionEvent.requestPermission()
+                    .then(stan => {
+                        if (stan === "granted") {
+                            nasluchujRuchu();
+                        }
+                    })
+                    .catch(console.error);
+            } else {
+                nasluchujRuchu();
+            }
+        });
+    </script>
+</body>
+</html>
