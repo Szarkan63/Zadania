@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja aplikacja</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/onsenui/css/onsenui.css">
+    <link rel="stylesheet" href="https://unpkg.com/onsenui/css/onsen-css-components.min.css">
+    <script src="https://unpkg.com/onsenui/js/onsenui.min.js"></script>
+
+    <style>
+        .wycentrowane {
+            text-align: center;
+        }
+        .przyciski-licznik ons-button {
+            margin: 0 5px;
+        }
+        #wynik {
+            font-weight: bold;
+            color: #0076ff;
+            min-height: 20px;
+        }
+        #tekst {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e91e63;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<ons-page>
+    <ons-toolbar>
+        <div class="center">Moja Aplikacja</div>
+    </ons-toolbar>
+    <ons-card>
+        <div class="title">Powitanie</div>
+        <div class="content">
+            <p>
+                <ons-input
+                    id="imie"
+                    placeholder="Wpisz swoje imię..."
+                    modifier="underbar"
+                    float>
+                </ons-input>
+            </p>
+            <ons-button onclick="powitaj()" modifier="large">
+                Przywitaj mnie
+            </ons-button>
+            <p id="wynik" class="wycentrowane"></p>
+        </div>
+    </ons-card>
+
+    <!-- Karta 2: Licznik -->
+    <ons-card class="wycentrowane">
+        <div class="title">Licznik</div>
+        <div class="content">
+            <h1 id="liczba">0</h1>
+            <div class="przyciski-licznik">
+                <ons-button onclick="zmienLicznik(-1)" modifier="outline">-1</ons-button>
+                <ons-button onclick="resetujLicznik()" modifier="quiet">Reset</ons-button>
+                <ons-button onclick="zmienLicznik(1)">+1</ons-button>
+            </div>
+        </div>
+    </ons-card>
+    <ons-card class="wycentrowane">
+        <div class="title">Ukrywanie tekstu</div>
+        <div class="content">
+            <p>Pokaż / ukryj straszny napis:</p>
+            <ons-switch id="przelacznik" checked onchange="zmienTekst()"></ons-switch>
+            <p id="tekst">BOOOOOOOOOOOO! 👻</p>
+        </div>
+    </ons-card>
+</ons-page>
+
+<script>
+    let licznik = 0;
+
+    function powitaj() {
+        const poleImie = document.getElementById("imie");
+        const wynik = document.getElementById("wynik");
+        const imie = poleImie.value.trim();
+
+        if (imie === "") {
+            wynik.innerText = "Najpierw wpisz imię!";
+            wynik.style.color = "red";
+        } else {
+            wynik.innerText = "Cześć, " + imie + "! Miło Cię widzieć.";
+            wynik.style.color = "#0076ff";
+            poleImie.value = ""; 
+        }
+    }
+
+    function zmienLicznik(wartosc) {
+        licznik += wartosc;
+        aktualizujWidokLicznika();
+    }
+
+    function resetujLicznik() {
+        licznik = 0;
+        aktualizujWidokLicznika();
+    }
+
+    function aktualizujWidokLicznika() {
+        const elementLiczba = document.getElementById("liczba");
+        elementLiczba.innerText = licznik;
+
+        if (licznik > 0) {
+            elementLiczba.style.color = "green";
+        } else if (licznik < 0) {
+            elementLiczba.style.color = "red";
+        } else {
+            elementLiczba.style.color = "black";
+        }
+    }
+
+    function zmienTekst() {
+        const przelacznik = document.getElementById("przelacznik");
+        const tekst = document.getElementById("tekst");
+
+        tekst.style.display = przelacznik.checked ? "block" : "none";
+    }
+</script>
+
+</body>
+</html>
